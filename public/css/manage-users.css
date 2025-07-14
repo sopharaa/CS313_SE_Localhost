@@ -1,0 +1,129 @@
+.users-container {
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+
+.back-link {
+    color: #6b46c1;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.user-table th,
+.user-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    text-align: left;
+}
+
+.user-table th {
+    background-color: #f9f9f9;
+    color: #6b46c1;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.user-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.btn-adjust,
+.btn-delete {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-adjust {
+    background-color: #6b46c1;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #e53e3e;
+    color: white;
+}
+.adduser{
+    background-color: #6b46c1;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 10px 14px;
+    margin: 8px 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    background-color: #eee;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    padding: 10px 20px;
+    background-color: #6b46c1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+                                                                                                                                                                                                                           
