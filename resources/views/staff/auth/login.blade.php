@@ -82,58 +82,44 @@
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-gray-100 flex items-center justify-center min-h-screen font-sans">
 
-    <!-- Main container for the Login Page content -->
-    <div class="container mx-auto p-6 bg-white rounded-xl shadow-lg max-w-md w-full">
-        <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-8">Login to Your Account</h1>
+    <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Staff Login</h2>
+
+        <!-- Show validation or auth errors -->
+        @if ($errors->any())
+            <div class="mb-4 text-red-600 text-sm">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
         <!-- Login Form -->
-        <form id="login-form" class="space-y-6">
+        <form method="POST" action="{{ route('staff.login.submit') }}" class="space-y-5">
+            @csrf
+
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email or Username</label>
-                <input type="text" id="email" name="email" required
-                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
-            </div>
-            <div>
-                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <input type="password" id="password" name="password" required
+                <label for="staff_email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" name="staff_email" id="staff_email" required
                        class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
             </div>
 
-            <!-- If u have time do it later / We dont have time for that  -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" name="staff_pw" id="staff_pw" required
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
+            </div>
 
-            <!-- <div class="flex items-center justify-between">
-                <div class="text-sm">
-                    <a href="/forgot-password" class="font-medium text-purple-600 hover:text-purple-500">Forgot your password?</a>
-                </div>
-            </div> -->
             <div>
                 <button type="submit"
-                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-300">
+                        class="w-full py-2 px-4 bg-purple-600 text-white font-semibold rounded-md hover:bg-purple-700 transition duration-200">
                     Sign In
                 </button>
             </div>
         </form>
-          
-        <!-- Registration Link -->
-        <div class="mt-8 text-center text-sm text-gray-600">
-            Don't have an account?
-            <a href="/register" class="font-medium text-purple-600 hover:text-purple-500">Register here</a>
-        </div>
     </div>
-
-    <!-- The Modal for error/success messages -->
-    <div id="rewardModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" onclick="closeModal()">&times;</span>
-            <h2 id="modal-title" class="text-2xl font-bold text-gray-800 mb-4"></h2>
-            <p id="modal-message" class="text-gray-700 mb-6"></p>
-            <button class="bg-purple-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-purple-700 transition duration-300" onclick="closeModal()">Got It!</button>
-        </div>
-    </div>
-
-    
 </body>
 </html>
 

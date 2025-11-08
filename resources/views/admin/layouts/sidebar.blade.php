@@ -1,5 +1,5 @@
 <!-- /resources/views/admin/layouts/sidebar.blade.php -->
-<!-- <link rel="stylesheet" href="{{ asset('css/manage-users.css') }}"> -->
+<link rel="stylesheet" href="{{ asset('css/manage-users.css') }}">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 <aside class="sidebar">
   <div class="menu">
@@ -21,14 +21,18 @@
         
       </li>
         <li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-        <li><a href="{{ route('admin.rewards') }}">Company Management</a></li>
-        <li><a href="{{ route('admin.rewards') }}">Rewards Management</a></li>
+        <li><a href="{{ route('admin.companies.index') }}">Company Management</a></li>
+        <li><a href="{{ route('admin.reward.index') }}">Rewards Management</a></li>
         <li><a href="{{ route('admin.users') }}">Users Management</a></li>
         <!-- <li><a href="{{ route('admin.logs') }}">View Logs</a></li> -->
         <!-- <li><a href="{{ route('admin.settings') }}">Settings</a></li> -->
         
-        <li><a href="{{ route('staffs') }}">Staffs Management</a></li>
-        <li><a href="{{ route('staffs') }}">Transaction History</a></li>
+        <li><a href="{{ route('admin.staff.index') }}">Staffs Management</a></li>
+        <li><a href="{{ route('admin.transaction.history') }}">Transaction History</a></li>
+
+
+
+
 
         <li class="hi hover:bg-light">
           <form method="POST" action="{{ route('admin.logout') }}">
